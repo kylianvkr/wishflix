@@ -8,6 +8,8 @@ use App\Models\Category;
 use App\Models\Platform;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
+use App\Http\Requests\StoreGameRequest;
+use App\Http\Requests\UpdateGameRequest;
 
 class GameController extends Controller
 {
@@ -51,22 +53,9 @@ class GameController extends Controller
         return view('game.create', ['categories' => Category::all(), 'platforms' => Platform::all()]);
     }
 
-    public function store(Request $request)
+    public function store(StoreGameRequest $request)
     {
-        $validated = $request->validate([
-            'title' => ['required', 'string', 'max:150'],
-            'synopsis' => ['required', 'string'],
-            'release_year' => ['required', 'integer', 'between:1970,2100'],
-            'rating' => ['required', 'numeric', 'between:0,10'],
-            'playtime_hours' => ['required', 'integer', 'min:0'],
-            'cover_url' => ['required', 'url'],
-            'status' => ['required', Rule::in(['released', 'upcoming', 'early_access'])],
-            'category_id' => ['required', 'exists:categories,id'],
-            'platform_ids' => ['array'],
-            'platform_ids.*' => ['exists:platforms,id'],
-            'featured' => ['boolean'],
-        ]);
-        
+        $validated = $request->validated();
         $game = Game::create(Arr::except($validated, 'platform_ids'));
         $game->platforms()->sync($validated['platform_ids'] ?? []);
         
@@ -82,21 +71,9 @@ class GameController extends Controller
         ]);
     }
 
-    public function update(Request $request, Game $game)
+    public function update(UpdateGameRequest $request, Game $game)
     {
-        $validated = $request->validate([
-            'title' => ['required', 'string', 'max:150'],
-            'synopsis' => ['required', 'string'],
-            'release_year' => ['required', 'integer', 'between:1970,2100'],
-            'rating' => ['required', 'numeric', 'between:0,10'],
-            'playtime_hours' => ['required', 'integer', 'min:0'],
-            'cover_url' => ['required', 'url'],
-            'status' => ['required', Rule::in(['released', 'upcoming', 'early_access'])],
-            'category_id' => ['required', 'exists:categories,id'],
-            'platform_ids' => ['array'],
-            'platform_ids.*' => ['exists:platforms,id'],
-            'featured' => ['boolean'],
-        ]);
+        $validated = $request->validated();
         $game->update(Arr::except($validated, 'platform_ids'));
         $game->platforms()->sync($validated['platform_ids'] ?? []);
         return redirect()->route('game.show', $game)->with('success', 'Jeu mise à jour !');
