@@ -75,6 +75,7 @@
         </fieldset>
 
         <label>
+            <input type="hidden" name="featured" value="0" />
             <input type="checkbox" name="featured" value="1" @checked(old('featured'))">
             Jeu à la une
         </label>
