@@ -52,3 +52,9 @@ elle appelle abort() sur l'objet app()
 pas 404 : HttpException
 
 ## Question 14
+
+
+# Séance 4 — N+1
+
+Avant : 19
+Après : 9

@@ -11,18 +11,20 @@ class GameController extends Controller
     public function index(Request $request)
     {
         $featured = Game::where('featured', true)->inRandomOrder()->first();
-        $topRated = Game::orderByDesc('rating')->limit(6)->get();
+        $topRated = Game::orderByDesc('rating')->limit(6)->with('category')->get();
         
         $games = Game::query()
             ->when($request->query('category'), fn ($query, $id) =>
-                $query->where('category_id', $id))  
-            ->get();
+                $query->where('category_id', $id))
+            ->with('category')  
+            ->paginate(9)
+            ->withQueryString();
 
         return view('home', [
             'games' => $games,
             'featured' => $featured, 
             'topRated' => $topRated, 
-            'categories' => Category::all()
+            'categories' => Category::withCount('games')->get()
             ]);
     }
 
