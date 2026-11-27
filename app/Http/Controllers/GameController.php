@@ -63,13 +63,50 @@ class GameController extends Controller
             'status' => ['required', Rule::in(['released', 'upcoming', 'early_access'])],
             'category_id' => ['required', 'exists:categories,id'],
             'platform_ids' => ['array'],
-            'platform_ids.*' => ['exists:locations,id'],
-            'platform_ids' => ['boolean'],
+            'platform_ids.*' => ['exists:platforms,id'],
+            'featured' => ['boolean'],
         ]);
         
         $game = Game::create(Arr::except($validated, 'platform_ids'));
         $game->platforms()->sync($validated['platform_ids'] ?? []);
         
         return redirect()->route('game.show', $game)->with('success', 'Jeu créé !');
+    }
+
+    public function edit(Game $game)
+    {
+        return view('game.edit', [
+            'game' => $game,
+            'categories' => Category::all(),
+            'platforms' => Platform::all(),
+        ]);
+    }
+
+    public function update(Request $request, Game $game)
+    {
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:150'],
+            'synopsis' => ['required', 'string'],
+            'release_year' => ['required', 'integer', 'between:1970,2100'],
+            'rating' => ['required', 'numeric', 'between:0,10'],
+            'playtime_hours' => ['required', 'integer', 'min:0'],
+            'cover_url' => ['required', 'url'],
+            'status' => ['required', Rule::in(['released', 'upcoming', 'early_access'])],
+            'category_id' => ['required', 'exists:categories,id'],
+            'platform_ids' => ['array'],
+            'platform_ids.*' => ['exists:platforms,id'],
+            'featured' => ['boolean'],
+        ]);
+        $game->update(Arr::except($validated, 'platform_ids'));
+        $game->platforms()->sync($validated['platform_ids'] ?? []);
+        return redirect()->route('game.show', $game)->with('success', 'Jeu mise à jour !');
+    }
+
+    public function destroy(Game $game)
+    {
+        $game->platforms()->detach();
+        $game->delete();
+
+        return redirect()->route('home')->with('success', 'Jeu supprimée !');
     }
 }

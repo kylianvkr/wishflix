@@ -48,6 +48,15 @@
             <div class="wish-detail__actions">
                 <button class="btn btn-secondary">Ajouter a la wishlist</button>
                 <a class="btn btn-outline" href="wishlist.html">Voir ma wishlist</a>
+                <div class="flex gap-2 my-4">
+                    <a href="{{ route('game.edit', $game) }}" class="btn btn-sm btn-outline">Modifier</a>
+
+                    <form method="POST" action="{{ route('game.destroy', $game) }}">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-sm btn-error">Supprimer</button>
+                    </form>
+                </div>
             </div>
         </div>
     </section>

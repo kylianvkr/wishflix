@@ -10,9 +10,7 @@ Route::get('/game/{id}', [GameController::class, 'show'])
     ->whereNumber('id')
     ->name('game.show');
 
-Route::get('/game/create', [GameController::class, 'create'])->name('game.create');
-
-Route::post('/game', [GameController::class, 'store'])->name('game.store');
+Route::resource('game', GameController::class)->except(['index', 'show']);
 
 Route::get('/wishlist', [GameController::class, 'wishlist'])
     ->name('wishlist');

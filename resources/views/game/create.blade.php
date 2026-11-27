@@ -18,25 +18,25 @@
         @enderror
 
         <label for="release_year">Année de sortie</label>
-        <input id="release_year" name="release_year" type="number" value="{{ old('title') }}">
+        <input id="release_year" name="release_year" type="number" value="{{ old('release_year') }}">
         @error('release_year')
             <p class="error">{{ $message }}</p>
         @enderror
 
         <label for="rating">Note</label>
-        <input id="rating" name="rating" type="number" step="0.1" value="{{ old('title') }}">
+        <input id="rating" name="rating" type="number" step="0.1" value="{{ old('rating') }}">
         @error('rating')
             <p class="error">{{ $message }}</p>
         @enderror
 
         <label for="playtime_hours">Durée de vie</label>
-        <input id="playtime_hours" name="playtime_hours" type="number" value="{{ old('title') }}">
+        <input id="playtime_hours" name="playtime_hours" type="number" value="{{ old('playtime_hours') }}">
         @error('playtime_hours')
             <p class="error">{{ $message }}</p>
         @enderror
 
         <label for="cover_url">Url de cover</label>
-        <input id="cover_url" name="cover_url" type="text" value="{{ old('title') }}">
+        <input id="cover_url" name="cover_url" type="text" value="{{ old('cover_url') }}">
         @error('cover_url')
             <p class="error">{{ $message }}</p>
         @enderror
@@ -76,7 +76,7 @@
 
         <label>
             <input type="hidden" name="featured" value="0" />
-            <input type="checkbox" name="featured" value="1" @checked(old('featured'))">
+            <input type="checkbox" name="featured" value="1" @checked(old('featured'))>
             Jeu à la une
         </label>
         @error('featured')
